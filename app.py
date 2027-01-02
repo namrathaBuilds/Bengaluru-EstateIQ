@@ -5,13 +5,15 @@ from pathlib import Path
 
 st.set_page_config(page_title="Bengaluru EstateIQ", page_icon="🏡", layout="wide")
 BASE = Path(__file__).resolve().parent
-MODEL_PATH = BASE / "bengaluru_house_price_model.pkl"
-DATA_PATH = BASE / "bengaluru_cleaned_data.csv"
+from huggingface_hub import hf_hub_download
 
 @st.cache_resource
 def load_model():
-    return joblib.load(MODEL_PATH)
-
+    model_path = hf_hub_download(
+        repo_id="namrathabuilds/BengaluruEstateIQ",
+        filename="bengaluru_house_price_model.pkl"
+    )
+    return joblib.load(model_path)
 @st.cache_data
 def load_data():
     data = pd.read_csv(DATA_PATH)
